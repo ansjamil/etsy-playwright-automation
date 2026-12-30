@@ -35,8 +35,7 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Execute Payment Tests
-        run: npx playwright test impactqa-demo/payment.spec.ts --reporter=list
-
+        run: npx playwright test impactqa-demo/payment.spec.ts --project=chromium --reporter=list
       - name: Upload Test Results
         if: always()
         uses: actions/upload-artifact@v4
