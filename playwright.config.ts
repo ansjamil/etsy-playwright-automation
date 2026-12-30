@@ -5,7 +5,7 @@ dotenv.config();
 const baseURL = process.env.ETSY_BASE_URL || 'https://www.etsy.com';
 
 export default defineConfig({
-  testDir: './fixtures/tests',
+  testDir: './',
   timeout: 90_000,
   expect: { timeout: 10_000 },
   retries: 1,
@@ -13,7 +13,6 @@ export default defineConfig({
   reporter: [['list']],
   use: {
     baseURL,
-    channel: 'chrome',       // looks more like a real browser
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
