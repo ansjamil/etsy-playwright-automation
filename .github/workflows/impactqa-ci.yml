@@ -35,11 +35,17 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Execute Payment Tests
-        run: npx playwright test impactqa-demo/payment.spec.ts --project=chromium --reporter=list
+        env:
+          PLAYWRIGHT_JSON_OUTPUT_NAME: test-results/results.json
+        run: |
+          mkdir -p test-results
+          npx playwright test impactqa-demo/payment.spec.ts --project=chromium --reporter=list,json
+
       - name: Upload Test Results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: payment-test-results
+          name: impactqa-test-results
           path: test-results/
           retention-days: 7
+          if-no-files-found: error
